@@ -17,11 +17,11 @@ jobs:
           pip install -q torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q ultralytics==8.3.40 onnxscript
       - run: |
-          for m in n s m; do curl -sL -o yolov8$m-oiv7.pt https://github.com/ultralytics/assets/releases/download/v8.2.0/yolov8$m-oiv7.pt; done
+          for m in n s m; do curl -sL -o yolov8$m-oiv7.pt https://github.com/ultralytics/assets/releases/download/v8.2.0/yolov8$m-oiv7.pt; curl -sL -o yolo11$m.pt https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11$m.pt; done
           cp tools/export_yolo.py . && python export_yolo.py
-          ls -la *.tflite oiv7_labels.txt
+          ls -la *.tflite *_labels.txt
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view models >/dev/null 2>&1 || gh release create models --title "Shot AI models" --notes "On-device models used by Shot builds."
-          gh release upload models yolo_n.tflite yolo_s.tflite yolo_m.tflite oiv7_labels.txt --clobber
+          gh release upload models *.tflite *_labels.txt --clobber
