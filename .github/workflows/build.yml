@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    paths-ignore: ['tools/**', '.github/workflows/models.yml']
+    paths-ignore: ['tools/**', '.github/workflows/models.yml', '.github/workflows/world.yml']
   workflow_dispatch:
 permissions:
   contents: write
