@@ -32,9 +32,8 @@ def end(P):
 P="app.shot.camera"
 try:
     print(sp.run(["adb","install","-r"]+glob.glob("app/build/outputs/apk/release/*.apk"),capture_output=True,text=True))
-    sh(f"pm grant {P} android.permission.READ_MEDIA_IMAGES")
-    start(P+"/app.tint.MainActivity")
-    for q in ("CAMERA","RECORD_AUDIO","READ_MEDIA_IMAGES","READ_MEDIA_VIDEO"): sh(f"pm grant {P} android.permission.{q}")
-    sh(f"am start -n {P}/app.tint.MainActivity"); time.sleep(8); shot("01-home"); print(dump()[:3000])
+    for q in ("CAMERA","RECORD_AUDIO","READ_MEDIA_IMAGES","READ_MEDIA_VIDEO","POST_NOTIFICATIONS","ACCESS_FINE_LOCATION"): sh(f"pm grant {P} android.permission.{q}")
+    start("app.shot.camera/app.tint.CameraActivity")
+    time.sleep(3); shot("01-cam"); sh("input swipe 900 1900 300 1900 300"); time.sleep(3); shot("02-cam")
 except Exception: traceback.print_exc(); shot("99-stuck")
 end(P)
